@@ -1,0 +1,278 @@
+START, Load PSIZE
+Store STRP
+JnS PRSTR
+Input
+Store N
+Subt TWO
+Skipcond 400
+Jump SZ3
+Load FOUR
+Store TOTAL
+Jump READ
+SZ3, Load N
+Subt THREE
+Skipcond 400
+Jump START
+Load NINE
+Store TOTAL
+READ, Load PMSGA
+Store STRP
+JnS PRSTR
+Load BASEA
+Store DST
+JnS READM
+Load PMSGB
+Store STRP
+JnS PRSTR
+Load BASEB
+Store DST
+JnS READM
+MENU, Load PMENU
+Store STRP
+JnS PRSTR
+Input
+Store CHOICE
+Subt ONE
+Skipcond 400
+Jump CK2
+Jump DOADD
+CK2, Load CHOICE
+Subt TWO
+Skipcond 400
+Jump CK3
+Jump DOSUB
+CK3, Load CHOICE
+Subt THREE
+Skipcond 400
+Jump INVALID
+Halt
+INVALID, Load PINV
+Store STRP
+JnS PRSTR
+Jump MENU
+DOADD, Load ONE
+Store OP
+Jump COMPUTE
+DOSUB, Load TWO
+Store OP
+COMPUTE, Load BASEA
+Store PA
+Load BASEB
+Store PB
+Load BASER
+Store PR
+Load TOTAL
+Store CNT
+CLOOP, LoadI PB
+Store TMP
+Load OP
+Subt ONE
+Skipcond 400
+Jump SUBIT
+LoadI PA
+Add TMP
+Jump SAVE
+SUBIT, LoadI PA
+Subt TMP
+SAVE, StoreI PR
+Load PA
+Add ONE
+Store PA
+Load PB
+Add ONE
+Store PB
+Load PR
+Add ONE
+Store PR
+Load CNT
+Subt ONE
+Store CNT
+Skipcond 800
+Jump CDONE
+Jump CLOOP
+CDONE, Load BASER
+Store DST
+JnS PRMAT
+Jump MENU
+READM, HEX 0
+Load TOTAL
+Store CNT
+RLOOP, Input
+StoreI DST
+Load DST
+Add ONE
+Store DST
+Load CNT
+Subt ONE
+Store CNT
+Skipcond 800
+Jump RDONE
+Jump RLOOP
+RDONE, JumpI READM
+PRMAT, HEX 0
+Load TOTAL
+Store CNT
+Load N
+Store COL
+PLOOP, LoadI DST
+Store NUM
+JnS PRNUM
+Load SPACE
+Output
+Load DST
+Add ONE
+Store DST
+Load COL
+Subt ONE
+Store COL
+Skipcond 800
+Jump NEWL
+Jump PNEXT
+NEWL, Load NL
+Output
+Load N
+Store COL
+PNEXT, Load CNT
+Subt ONE
+Store CNT
+Skipcond 800
+Jump PEND
+Jump PLOOP
+PEND, JumpI PRMAT
+PRNUM, HEX 0
+Load NUM
+Skipcond 000
+Jump PN1
+Load MINUS
+Output
+Clear
+Subt NUM
+Store NUM
+PN1, Clear
+Store SHOWN
+Load HUNDRED
+Store DIVR
+JnS PRDIG
+Load TEN
+Store DIVR
+JnS PRDIG
+Load NUM
+Add CH0
+Output
+JumpI PRNUM
+PRDIG, HEX 0
+Clear
+Store DIG
+DLOOP, Load NUM
+Subt DIVR
+Skipcond 000
+Jump DSUB
+Jump DEND
+DSUB, Store NUM
+Load DIG
+Add ONE
+Store DIG
+Jump DLOOP
+DEND, Load DIG
+Add SHOWN
+Skipcond 800
+Jump DRET
+Load DIG
+Add CH0
+Output
+Load ONE
+Store SHOWN
+DRET, JumpI PRDIG
+PRSTR, HEX 0
+SLOOP, LoadI STRP
+Skipcond 400
+Jump SOUT
+JumpI PRSTR
+SOUT, Output
+Load STRP
+Add ONE
+Store STRP
+Jump SLOOP
+N, DEC 0
+TOTAL, DEC 0
+CHOICE, DEC 0
+OP, DEC 0
+CNT, DEC 0
+COL, DEC 0
+PA, DEC 0
+PB, DEC 0
+PR, DEC 0
+DST, DEC 0
+TMP, DEC 0
+NUM, DEC 0
+DIG, DEC 0
+DIVR, DEC 0
+SHOWN, DEC 0
+STRP, DEC 0
+ONE, DEC 1
+TWO, DEC 2
+THREE, DEC 3
+FOUR, DEC 4
+NINE, DEC 9
+TEN, DEC 10
+HUNDRED, DEC 100
+CH0, DEC 48
+SPACE, DEC 32
+NL, DEC 10
+MINUS, DEC 45
+BASEA, HEX 300
+BASEB, HEX 310
+BASER, HEX 320
+PSIZE, HEX 0E6
+PMSGA, HEX 0F1
+PMSGB, HEX 0F5
+PMENU, HEX 0F9
+PINV, HEX 10D
+DEC 83
+DEC 105
+DEC 122
+DEC 101
+DEC 32
+DEC 50
+DEC 47
+DEC 51
+DEC 58
+DEC 10
+DEC 0
+DEC 65
+DEC 58
+DEC 10
+DEC 0
+DEC 66
+DEC 58
+DEC 10
+DEC 0
+DEC 49
+DEC 32
+DEC 65
+DEC 100
+DEC 100
+DEC 10
+DEC 50
+DEC 32
+DEC 83
+DEC 117
+DEC 98
+DEC 10
+DEC 51
+DEC 32
+DEC 69
+DEC 120
+DEC 105
+DEC 116
+DEC 10
+DEC 0
+DEC 73
+DEC 110
+DEC 118
+DEC 97
+DEC 108
+DEC 105
+DEC 100
+DEC 10
+DEC 0
