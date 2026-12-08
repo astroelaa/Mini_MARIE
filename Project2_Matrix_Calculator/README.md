@@ -17,6 +17,10 @@ Both programs support square matrices of size 2x2 and 3x3. Matrix A and Matrix B
 4. Enter the matrix size (`2` or `3`), then the elements of A and B in row-major order.
 5. Choose an operation from the menu. Choose `3` to exit.
 
+## Optional Python helper
+
+`marie.py` is a small custom interpreter for local practice. It is not the official MARIE.js simulator and is not required for the project. Run it from this folder with `python marie.py matrix_calculator.mas` or `python marie.py matrix_calculator_bonus.mas`. Use MARIE.js for the official assembly and run check.
+
 ## Included run screenshots
 
 - `matrix_calculator_add_sub.png` shows the base program's 2x2 addition and subtraction results and normal halt.
@@ -34,3 +38,5 @@ A - B: -4 -4
 A x B: 19 22
        43 50
 ```
+
+The included MARIE.js screenshots show addition and subtraction in the base program, and addition and multiplication in the bonus program. The simulator reported a normal halt for both runs.
