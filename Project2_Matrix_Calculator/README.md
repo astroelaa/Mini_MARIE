@@ -26,6 +26,14 @@ Both programs support square matrices of size 2x2 and 3x3. Matrix A and Matrix B
 - `matrix_calculator_add_sub.png` shows the base program's 2x2 addition and subtraction results and normal halt.
 - `matrix_calculator_bonus_add_mul.png` shows the bonus program's 2x2 addition and multiplication results and normal halt.
 
+### Base program: addition and subtraction
+
+![MARIE.js run of the required Add/Sub matrix calculator](matrix_calculator_add_sub.png)
+
+### Bonus program: addition and multiplication
+
+![MARIE.js run of the matrix calculator with multiplication bonus](matrix_calculator_bonus_add_mul.png)
+
 For A = `1 2 3 4` and B = `5 6 7 8`, the expected 2x2 results are:
 
 ```text
